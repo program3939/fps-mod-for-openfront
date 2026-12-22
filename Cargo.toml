@@ -1,0 +1,17 @@
+[package]
+name = "openfront-fps-mod"
+version = "1.0.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+winreg = "0.55"
+windows-sys = { version = "0.59", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_Console"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"
